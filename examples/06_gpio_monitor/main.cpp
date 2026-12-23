@@ -1,0 +1,92 @@
+/*
+ * Пример 06. Проверка всех свободных ножек на гребёнках.
+ *
+ * ЧТО ДЕЛАЕТ: показывает состояние 14 ножек: 1 (HIGH) или 0 (LOW).
+ *   Все ножки работают только как входы с подтяжкой к 3.3 В, поэтому
+ *   в покое везде 1. Плата ничего на них не выдаёт.
+ * КАК ПРОВЕРИТЬ: соедините проводом нужную ножку с GND -
+ *   рядом с её именем появится 0, а строка станет чёрной.
+ * ОСТОРОЖНО: не замыкайте на GND контакты 3V3, VBAT и VDDH - это питание!
+ *   Не подавайте на ножки больше 3.3 В.
+ * ЧТО НУЖНО: плата с экраном и один провод. Расположение - docs/PINOUT.md.
+ */
+#include <EchoBoard.h>
+#include <EchoDisplay.h>
+
+// Описание одной ножки: номер для Arduino и имя для экрана
+struct TestPin
+{
+    uint8_t pin;
+    const char *name;
+};
+
+// Сам список ножек лежит в include/board_config.h
+static const TestPin PINS[] = {HEADER_PIN_LIST};
+static const int PIN_COUNT = sizeof(PINS) / sizeof(PINS[0]); // сколько их всего
+
+// Состояние всех ножек в одном числе: бит номер i - это ножка PINS[i]
+uint16_t readPins()
+{
+    uint16_t state = 0;
+    for (int i = 0; i < PIN_COUNT; i++)
+    {
+        if (digitalRead(PINS[i].pin) == HIGH)
+        {
+            state |= (1 << i); // поставить бит номер i в единицу
+        }
+    }
+    return state;
+}
+
+void drawPins(uint16_t state)
+{
+    displayTitle("GPIO monitor");
+
+    for (int i = 0; i < PIN_COUNT; i++)
+    {
+        bool high = state & (1 << i);
+
+        // Два столбца по 7 ножек
+        int x = (i < 7) ? 0 : 100;
+        int y = 30 + (i % 7) * 24;
+
+        // Замкнутую на GND ножку выделяем белым текстом на чёрном
+        if (!high)
+        {
+            display.fillRect(x, y, 98, 22, GxEPD_BLACK);
+        }
+        display.setTextColor(high ? GxEPD_BLACK : GxEPD_WHITE);
+        display.setCursor(x + 4, y + 4);
+        display.printf("%s %d", PINS[i].name, high ? 1 : 0);
+
+        Serial.printf("%s=%d ", PINS[i].name, high ? 1 : 0);
+    }
+    Serial.println();
+    display.setTextColor(GxEPD_BLACK);
+    displayShow();
+}
+
+void setup()
+{
+    boardBegin();
+    displayBegin();
+    for (int i = 0; i < PIN_COUNT; i++)
+    {
+        pinMode(PINS[i].pin, INPUT_PULLUP);
+    }
+    delay(5); // дать подтяжкам поднять напряжение
+    drawPins(readPins());
+}
+
+void loop()
+{
+    static uint16_t shown = readPins(); // что сейчас на экране
+
+    uint16_t state = readPins();
+    if (state != shown) // перерисовываем, только если что-то изменилось
+    {
+        shown = state;
+        drawPins(state);
+    }
+    delay(20);
+}
