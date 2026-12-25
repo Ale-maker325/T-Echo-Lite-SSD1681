@@ -5,3 +5,6 @@
 !.vscode/extensions.json
 # Служебные файлы расширений VS Code с путями конкретного компьютера
 .github/modernize/
+
+# Личные настройки VS Code: пути к папкам на своём компьютере
+*.code-workspace
