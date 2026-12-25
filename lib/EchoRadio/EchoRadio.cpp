@@ -52,7 +52,7 @@ int radioSend(const String &text)
     return state != RADIOLIB_ERR_NONE ? state : listenState;
 }
 
-bool radioReceive(String &text, float &rssi, float &snr)
+bool radioReceive(String &text, float &signalStrength, float &signalToNoise)
 {
     if (!packetReady)
     {
@@ -61,8 +61,8 @@ bool radioReceive(String &text, float &rssi, float &snr)
     packetReady = false;
 
     int state = radio.readData(text);
-    rssi = radio.getRSSI();
-    snr = radio.getSNR();
+    signalStrength = radio.getRSSI();
+    signalToNoise = radio.getSNR();
 
     radio.startReceive(); // слушать дальше
 

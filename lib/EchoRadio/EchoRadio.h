@@ -20,4 +20,4 @@ int radioSend(const String &text);
 // Проверить, пришло ли сообщение. true - пришло, и поля заполнены:
 //   text - текст, rssi - сила сигнала (дБм, -40 отлично, -120 едва слышно),
 //   snr  - насколько сигнал сильнее шума (дБ, чем больше, тем лучше)
-bool radioReceive(String &text, float &rssi, float &snr);
+bool radioReceive(String &text, float &signalStrength, float &signalToNoise);

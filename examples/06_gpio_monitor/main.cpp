@@ -28,11 +28,11 @@ static const int PIN_COUNT = sizeof(PINS) / sizeof(PINS[0]); // сколько �
 uint16_t readPins()
 {
     uint16_t state = 0;
-    for (int i = 0; i < PIN_COUNT; i++)
+    for (int pinIndex = 0; pinIndex < PIN_COUNT; pinIndex++)
     {
-        if (digitalRead(PINS[i].pin) == HIGH)
+        if (digitalRead(PINS[pinIndex].pin) == HIGH)
         {
-            state |= (1 << i); // поставить бит номер i в единицу
+            state |= (1 << pinIndex); // поставить бит номер i в единицу
         }
     }
     return state;
@@ -42,13 +42,13 @@ void drawPins(uint16_t state)
 {
     displayTitle("GPIO monitor");
 
-    for (int i = 0; i < PIN_COUNT; i++)
+    for (int pinIndex = 0; pinIndex < PIN_COUNT; pinIndex++)
     {
-        bool high = state & (1 << i);
+        bool high = state & (1 << pinIndex);
 
         // Два столбца по 7 ножек
-        int x = (i < 7) ? 0 : 100;
-        int y = 30 + (i % 7) * 24;
+        int x = (pinIndex < 7) ? 0 : 100;
+        int y = 30 + (pinIndex % 7) * 24;
 
         // Замкнутую на GND ножку выделяем белым текстом на чёрном
         if (!high)
@@ -57,9 +57,9 @@ void drawPins(uint16_t state)
         }
         display.setTextColor(high ? GxEPD_BLACK : GxEPD_WHITE);
         display.setCursor(x + 4, y + 4);
-        display.printf("%s %d", PINS[i].name, high ? 1 : 0);
+        display.printf("%s %d", PINS[pinIndex].name, high ? 1 : 0);
 
-        Serial.printf("%s=%d ", PINS[i].name, high ? 1 : 0);
+        Serial.printf("%s=%d ", PINS[pinIndex].name, high ? 1 : 0);
     }
     Serial.println();
     display.setTextColor(GxEPD_BLACK);
@@ -70,9 +70,9 @@ void setup()
 {
     boardBegin();
     displayBegin();
-    for (int i = 0; i < PIN_COUNT; i++)
+    for (int pinIndex = 0; pinIndex < PIN_COUNT; pinIndex++)
     {
-        pinMode(PINS[i].pin, INPUT_PULLUP);
+        pinMode(PINS[pinIndex].pin, INPUT_PULLUP);
     }
     delay(5); // дать подтяжкам поднять напряжение
     drawPins(readPins());

@@ -45,8 +45,8 @@ void loop()
     display.setCursor(4, 186);
     display.print("BOOT: reset");
 
-    uint32_t t = millis();
+    uint32_t refreshStart = millis();
     displayShow();
     Serial.printf("[02] %lu s, refresh %lu ms\n", (unsigned long)seconds,
-                  (unsigned long)(millis() - t));
+                  (unsigned long)(millis() - refreshStart));
 }

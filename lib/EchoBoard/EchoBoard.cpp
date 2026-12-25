@@ -114,16 +114,16 @@ float batteryVoltage()
 
     // Одно измерение шумит, поэтому берём среднее из нескольких
     uint32_t sum = 0;
-    for (int i = 0; i < BATTERY_SAMPLES; i++)
+    for (int sample = 0; sample < BATTERY_SAMPLES; sample++)
     {
         sum += analogRead(PIN_BATTERY_ADC);
     }
     digitalWrite(PIN_BATTERY_ENABLE, LOW); // отключить делитель
 
-    float adcVolts = ((float)sum / BATTERY_SAMPLES) * 3.0f / 4096.0f;
+    float pinVolts = ((float)sum / BATTERY_SAMPLES) * 3.0f / 4096.0f;
 
     // Делитель на плате уменьшил напряжение - умножаем обратно
-    return adcVolts * BATTERY_DIVIDER;
+    return pinVolts * BATTERY_DIVIDER;
 }
 
 int batteryPercent(float volts)

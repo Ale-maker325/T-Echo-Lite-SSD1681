@@ -29,5 +29,5 @@ public:
     using DISPLAY_DRIVER::refresh;        // полное обновление остаётся прежним
 
     // Быстрое обновление. Библиотека вызывает эту функцию сама.
-    void refresh(int16_t x, int16_t y, int16_t w, int16_t h) override;
+    void refresh(int16_t x, int16_t y, int16_t width, int16_t height) override;
 };

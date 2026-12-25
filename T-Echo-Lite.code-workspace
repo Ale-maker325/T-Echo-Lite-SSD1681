@@ -1,0 +1,18 @@
+{
+	"folders": [
+		{
+			"path": "../T-Echo-Lite"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../MeshTastic/firmware"
+		}
+	],
+	"settings": {
+		"python.analysis.extraPaths": [
+			"C:\\Users\\User\\.kendryte\\k230_canmv_stubs\\0edb9e1ab1c5970e4012f25acc3283aadc27b908"
+		]
+	}
+}

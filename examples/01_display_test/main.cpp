@@ -34,11 +34,11 @@ void drawPicture()
     // Шахматная доска 7x7: закрашиваем клетки, где сумма координат чётная
     for (int row = 0; row < 7; row++)
     {
-        for (int col = 0; col < 7; col++)
+        for (int column = 0; column < 7; column++)
         {
-            if ((row + col) % 2 == 0)
+            if ((row + column) % 2 == 0)
             {
-                display.fillRect(12 + col * 8, 120 + row * 8, 8, 8, GxEPD_BLACK);
+                display.fillRect(12 + column * 8, 120 + row * 8, 8, 8, GxEPD_BLACK);
             }
         }
     }

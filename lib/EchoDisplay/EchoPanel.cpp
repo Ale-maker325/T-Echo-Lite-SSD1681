@@ -25,7 +25,7 @@ static const uint8_t FAST_TABLE[153] = {
 };
 #endif
 
-void EchoPanel::refresh(int16_t x, int16_t y, int16_t w, int16_t h)
+void EchoPanel::refresh(int16_t x, int16_t y, int16_t width, int16_t height)
 {
 #if DISPLAY_OWN_FAST_TABLE
     if (_initial_refresh) // самое первое обновление всегда должно быть полным
@@ -62,6 +62,6 @@ void EchoPanel::refresh(int16_t x, int16_t y, int16_t w, int16_t h)
     // библиотеку заново настроить экран перед следующей записью картинки.
     _init_display_done = false;
 #else
-    DISPLAY_DRIVER::refresh(x, y, w, h);
+    DISPLAY_DRIVER::refresh(x, y, width, height);
 #endif
 }

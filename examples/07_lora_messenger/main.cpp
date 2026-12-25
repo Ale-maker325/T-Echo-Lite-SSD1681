@@ -21,8 +21,8 @@ static int sentCount = 0;           // сколько отправили
 static int receivedCount = 0;       // сколько приняли
 static String status = "Starting";  // что происходит сейчас
 static String lastText = "-";       // последнее принятое сообщение
-static float lastRssi = 0, lastSnr = 0;
-static bool radioOk = false;
+static float lastSignalStrength = 0, lastSignalToNoise = 0;
+static bool radioReady = false;
 
 void drawScreen()
 {
@@ -40,9 +40,9 @@ void drawScreen()
     if (receivedCount > 0)
     {
         display.setCursor(4, 138);
-        display.printf("RSSI %.0f dBm", lastRssi);
+        display.printf("RSSI %.0f dBm", lastSignalStrength);
         display.setCursor(4, 160);
-        display.printf("SNR  %.1f dB", lastSnr);
+        display.printf("SNR  %.1f dB", lastSignalToNoise);
     }
 
     display.setTextSize(1);
@@ -79,15 +79,16 @@ void setup()
     displayBegin();
 
     int error = radioBegin();
-    radioOk = (error == 0);
-    status = radioOk ? String("Listening...") : String("Error ") + error;
-    Serial.printf("[07] radio %.3f MHz, %d dBm: %s\n", (double)LORA_FREQUENCY_MHZ, LORA_POWER_DBM, status.c_str());
+    radioReady = (error == 0);
+    status = radioReady ? String("Listening...") : String("Error ") + error;
+    Serial.printf("[07] radio %.3f MHz, %d dBm: %s\n", (double)LORA_FREQUENCY_MHZ, LORA_POWER_DBM,
+                  status.c_str());
     drawScreen();
 }
 
 void loop()
 {
-    if (!radioOk)
+    if (!radioReady)
     {
         return; // радио не запустилось, делать нечего
     }
@@ -114,12 +115,12 @@ void loop()
     }
 
     // 3. Проверяем, не пришло ли что-нибудь
-    if (radioReceive(lastText, lastRssi, lastSnr))
+    if (radioReceive(lastText, lastSignalStrength, lastSignalToNoise))
     {
         receivedCount++;
         status = "Received";
         Serial.printf("[07] got \"%s\", RSSI %.0f dBm, SNR %.1f dB\n",
-                      lastText.c_str(), lastRssi, lastSnr);
+                      lastText.c_str(), lastSignalStrength, lastSignalToNoise);
         drawScreen();
     }
 }

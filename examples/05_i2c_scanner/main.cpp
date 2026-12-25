@@ -18,19 +18,25 @@ const char *guessDevice(uint8_t address)
 {
     switch (address)
     {
+    case 0x0C: return "AK09916 magnet"; // магнитометр внутри ICM20948
+    case 0x0D: return "QMC5883L magnet";
+    case 0x1E: return "HMC5883L magnet";
     case 0x20:
     case 0x21:
     case 0x22: return "RM3100 magnet";
     case 0x23: return "RM3100/BH1750";
     case 0x34: return "TCA8418 keys";
-    case 0x38: return "AHT20 temp";
+    case 0x38: return "AHT20/AHT21 temp";
     case 0x3C: return "OLED";
     case 0x40: return "INA219/HTU21";
     case 0x44: return "SHT3x temp";
     case 0x48: return "ADS1115 ADC";
-    case 0x68: return "IMU / DS3231";
+    case 0x52:
+    case 0x53: return "ENS160 air";
+    case 0x68:
+    case 0x69: return "ICM20948/MPU6050";
     case 0x76:
-    case 0x77: return "BME/BMP280";
+    case 0x77: return "BMP280/BME680";
     // Адреса нет в списке: на экране будет, например, "0x5A  UNKNOWN device"
     default: return "UNKNOWN device";
     }

@@ -61,9 +61,9 @@ void setup()
 {
     boardBegin();
     displayBegin();
-    for (const Direction &d : DIRECTIONS)
+    for (const Direction &direction : DIRECTIONS)
     {
-        pinMode(d.pin, INPUT_PULLUP); // не нажато - HIGH, нажато - LOW
+        pinMode(direction.pin, INPUT_PULLUP); // не нажато - HIGH, нажато - LOW
     }
     drawField();
     Serial.println("[09] ready");
@@ -71,31 +71,31 @@ void setup()
 
 void loop()
 {
-    for (const Direction &d : DIRECTIONS)
+    for (const Direction &direction : DIRECTIONS)
     {
-        if (digitalRead(d.pin) == HIGH)
+        if (digitalRead(direction.pin) == HIGH)
         {
             continue; // эта кнопка не нажата
         }
         delay(BUTTON_DEBOUNCE_MS); // переждать дребезг и проверить ещё раз
-        if (digitalRead(d.pin) == HIGH)
+        if (digitalRead(direction.pin) == HIGH)
         {
             continue;
         }
 
         // constrain не даёт квадрату выйти за границы поля
-        column = constrain(column + d.stepX, 0, COLUMNS - 1);
-        row = constrain(row + d.stepY, 0, ROWS - 1);
-        if (d.pin == JOYSTICK_PIN_CENTER)
+        column = constrain(column + direction.stepX, 0, COLUMNS - 1);
+        row = constrain(row + direction.stepY, 0, ROWS - 1);
+        if (direction.pin == JOYSTICK_PIN_CENTER)
         {
             filled = !filled;
         }
-        lastName = d.name;
-        Serial.printf("[09] %s, column %d, row %d\n", d.name, column, row);
+        lastName = direction.name;
+        Serial.printf("[09] %s, column %d, row %d\n", direction.name, column, row);
         drawField();
 
         // Ждём, пока кнопку отпустят: одно нажатие - один шаг
-        while (digitalRead(d.pin) == LOW)
+        while (digitalRead(direction.pin) == LOW)
         {
             delay(5);
         }
