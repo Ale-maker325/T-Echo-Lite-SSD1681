@@ -12,11 +12,13 @@
  */
 #pragma once
 
+#include "EchoPanel.h" // модель экрана и быстрое обновление
+
 #include <GxEPD2_BW.h>
 #include <board_config.h>
 
 // Чёрно-белый экран. Модель DISPLAY_DRIVER выбирается в include/board_config.h.
-typedef GxEPD2_BW<DISPLAY_DRIVER, DISPLAY_DRIVER::HEIGHT> EchoScreen;
+typedef GxEPD2_BW<EchoPanel, DISPLAY_DRIVER::HEIGHT> EchoScreen;
 
 // Проверка при сборке: размер в настройках обязан совпадать с моделью экрана
 static_assert(DISPLAY_WIDTH == DISPLAY_DRIVER::WIDTH && DISPLAY_HEIGHT == DISPLAY_DRIVER::HEIGHT,

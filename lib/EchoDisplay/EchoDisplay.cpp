@@ -6,7 +6,7 @@
 // поэтому они не мешают друг другу.
 static SPIClass displaySpi(NRF_SPIM2, PIN_EPD_MISO_UNUSED, PIN_EPD_SCLK, PIN_EPD_MOSI);
 
-EchoScreen display(DISPLAY_DRIVER(PIN_EPD_CS, PIN_EPD_DC, PIN_EPD_RST, PIN_EPD_BUSY));
+EchoScreen display(EchoPanel(PIN_EPD_CS, PIN_EPD_DC, PIN_EPD_RST, PIN_EPD_BUSY));
 
 void displayBegin()
 {
@@ -35,9 +35,11 @@ void displayTitle(const char *title)
     display.setTextColor(GxEPD_BLACK); // дальше снова пишем чёрным
 }
 
+// Сколько быстрых обновлений прошло после последнего полного
+static uint8_t fastUpdates = 0;
+
 void displayShow(bool full)
 {
-    static uint8_t fastUpdates = 0;
 
     if (full || fastUpdates >= DISPLAY_MAX_FAST_UPDATES)
     {

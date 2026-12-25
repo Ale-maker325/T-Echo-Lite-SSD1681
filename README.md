@@ -51,6 +51,7 @@ pio device monitor
 | Ножки джойстика | `JOYSTICK_PIN_...` |
 | Адреса датчиков | `BMP280_ADDRESS_...`, `RM3100_ADDRESS_...` |
 | Период опроса датчиков | `SENSOR_PERIOD_MS` |
+| Пример 08: паузы и порог обновления экрана | `CLIMATE_...` |
 
 ## Примеры
 
@@ -77,6 +78,7 @@ pio device monitor
 | `lib/EchoDisplay` | работа с экраном |
 | `lib/EchoRadio` | работа с LoRa |
 | `docs/PINOUT.md` | распиновка гребёнок |
+| `docs/T-Echo-Lite-SSD1681_Pinmap.pdf` | карта выводов на одном листе A4, для печати |
 | `boards/`, `variants/` | описание платы для PlatformIO |
 | `DEVLOG.md` | журнал разработки и планы |
 

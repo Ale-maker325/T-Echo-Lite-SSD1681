@@ -31,7 +31,8 @@ const char *guessDevice(uint8_t address)
     case 0x68: return "IMU / DS3231";
     case 0x76:
     case 0x77: return "BME/BMP280";
-    default: return "unknown";
+    // Адреса нет в списке: на экране будет, например, "0x5A  UNKNOWN device"
+    default: return "UNKNOWN device";
     }
 }
 
