@@ -35,11 +35,16 @@
  * ПОДКЛЮЧЕНИЕ как в примере 11: VCC -> 3V3, GND -> GND, SCLK -> P1.02,
  *   SDI -> P1.04. Там же описаны все выводы модуля.
  *   Калибровка компаса из примера 11 здесь не нужна, положение датчика любое.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoCompass.h>
 #include <EchoDisplay.h>
 #include <EchoI2C.h>
+#include <EchoProgram.h>
 
 // СКОЛЬКО ДЛИТСЯ КАЛИБРОВКА, секунд. Минуты достаточно. Больше ставьте там, где
 // поле неспокойно: программа лучше узнает, какие колебания здесь обычны.
@@ -523,8 +528,12 @@ const char *watch()
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
     i2cBegin();
     if (!sensorBegin())
     {

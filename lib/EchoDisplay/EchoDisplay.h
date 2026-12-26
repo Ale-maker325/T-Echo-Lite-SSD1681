@@ -68,6 +68,10 @@ ScreenPlan displayPlanMotion(bool changed);
 // над ним. Крупно помещается примерно 5 заглавных букв, мелко - около 14.
 void displayMessage(const char *big, const char *small = "");
 
+// Показать, почему не удалось вернуться в меню программ, и подождать 3 секунды.
+//   error - ответ функции programReturnIfAsked(). Если он nullptr, ничего не делает.
+void displayReturnError(const char *error);
+
 // Крупная строка "число + единица" по центру экрана. Всего помещается 4 строки.
 //   row       - номер строки сверху: 0, 1, 2, 3
 //   available - есть ли показание. Если нет, вместо числа будет "--"

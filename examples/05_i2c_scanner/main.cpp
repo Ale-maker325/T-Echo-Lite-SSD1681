@@ -7,9 +7,14 @@
  *   BOOT - повторить поиск. "No devices" без датчика - это нормально.
  * ЧТО НУЖНО: плата с экраном и любой модуль I2C НА 3.3 В:
  *   VCC -> 3V3, GND -> GND, SDA -> P1.04, SCL -> P1.02 (см. docs/PINOUT.md)
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
+#include <EchoProgram.h>
 #include <Wire.h> // стандартная библиотека Arduino для I2C
 
 // Подсказка: какие популярные модули живут на этом адресе.
@@ -83,8 +88,12 @@ void scan()
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
 
     Wire.setPins(PIN_I2C_SDA, PIN_I2C_SCL); // сначала указать ножки...
     Wire.begin();                           // ...и только потом запускать шину

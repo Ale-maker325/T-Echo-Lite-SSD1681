@@ -16,11 +16,16 @@
  *   SCL  -> P1.02       такт шины I2C
  *   SDA  -> P1.04       данные шины I2C
  *   DRDY                сигнал "данные готовы", здесь не используется
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoCompass.h>
 #include <EchoDisplay.h>
 #include <EchoI2C.h>
+#include <EchoProgram.h>
 
 enum Chip // какой чип нашёлся на модуле
 {
@@ -156,8 +161,12 @@ void draw(const Vector3 &field, float heading)
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
     i2cBegin();
     sensorBegin();
     if (chip == CHIP_NONE)

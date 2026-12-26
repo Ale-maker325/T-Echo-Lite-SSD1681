@@ -21,11 +21,16 @@
  *   CS                  выбор режима: высокий уровень = I2C. Не подключать
  *
  * У BMP280 такие же адреса. Если он тоже подключён, адреса должны отличаться.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <Adafruit_BME680.h>
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
 #include <EchoI2C.h>
+#include <EchoProgram.h>
 #include <Wire.h>
 
 static Adafruit_BME680 bmeSensor(&Wire);
@@ -79,8 +84,12 @@ void showValues(bool full)
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
     i2cBegin();
 
     // || означает "или": второй адрес пробуем, только если первый не ответил

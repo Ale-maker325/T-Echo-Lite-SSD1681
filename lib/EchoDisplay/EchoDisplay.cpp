@@ -232,3 +232,19 @@ void displayAngle(int centerX, const char *label, float degrees)
     printAt(text, &FreeSansBold18pt7b, centerX - width / 2, 197);
     drawDegree(centerX + width / 2 + 7, 176);
 }
+
+void displayReturnError(const char *error)
+{
+    if (error == nullptr)
+    {
+        return;
+    }
+    Serial.printf("Can not return to menu: %s\n", error);
+    displayTitle("Return to menu");
+    display.setCursor(4, 60);
+    display.print("ERROR:");
+    display.setCursor(4, 96);
+    display.print(error);
+    displayShow(true);
+    delay(3000);
+}

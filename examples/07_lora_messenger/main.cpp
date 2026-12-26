@@ -12,9 +12,14 @@
  *   Передача без антенны может повредить радиомодуль!
  * НАСТРОЙКА: до прошивки выберите LORA_BAND (433 или 868)
  *   в файле include/board_config.h, раздел 1.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
+#include <EchoProgram.h>
 #include <EchoRadio.h>
 
 static int sentCount = 0;           // сколько отправили
@@ -75,8 +80,12 @@ void sendText(const String &text)
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
 
     int error = radioBegin();
     radioReady = (error == 0);

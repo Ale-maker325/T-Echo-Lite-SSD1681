@@ -17,12 +17,17 @@
  * ЧТО НУЖНО: модуль НА 3.3 В (см. docs/PINOUT.md):
  *   VCC -> 3V3, GND -> GND, SDA -> P1.04, SCL -> P1.02
  *   Если датчик не найден, запустите пример 05: он покажет адреса на шине.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <Adafruit_AHTX0.h>
 #include <Adafruit_BMP280.h>
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
 #include <EchoI2C.h>
+#include <EchoProgram.h>
 #include <Wire.h>
 
 static Adafruit_AHTX0 ahtSensor;
@@ -90,8 +95,12 @@ void showValues(bool full)
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
 
     i2cBegin();
 

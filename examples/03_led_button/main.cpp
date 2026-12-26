@@ -7,9 +7,14 @@
  *   На некоторых платах часть светодиодов не установлена.
  *   Пока экран обновляется (около секунды), нажатия не замечаются.
  * ЧТО НУЖНО: только плата с экраном.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
+#include <EchoProgram.h>
 
 // Состояние светодиодов и счётчики нажатий
 static bool ledA = false, ledB = false, ledC = false;
@@ -32,8 +37,12 @@ void drawScreen()
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
     drawScreen();
     Serial.println("[03] ready, press BOOT");
 }

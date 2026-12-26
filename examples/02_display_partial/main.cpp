@@ -6,17 +6,26 @@
  * КАК ПРОВЕРИТЬ: цифры растут, в мониторе порта видно время обновления.
  *   Кнопка BOOT обнуляет секундомер.
  * ЧТО НУЖНО: только плата с экраном.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
+#include <EchoProgram.h>
 
 static uint32_t startedAt = 0;        // когда запустили секундомер
 static uint32_t lastShown = UINT32_MAX; // какую секунду показали последней
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
     startedAt = millis();
 }
 

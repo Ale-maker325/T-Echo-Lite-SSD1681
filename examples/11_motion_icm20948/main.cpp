@@ -35,11 +35,16 @@
  *   стабилизатор и преобразователь уровней, иначе 3.3 В могут его повредить.
  *   Если сканер (пример 05) не видит датчик, возможно, на модуле нет
  *   подтяжек у NCS и SDO. Как их подключить, смотрите в описании модуля.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoCompass.h>
 #include <EchoDisplay.h>
 #include <EchoI2C.h>
+#include <EchoProgram.h>
 
 // Регистры ICM20948 (из даташита)
 static const uint8_t REGISTER_WHO_AM_I = 0x00;  // "кто я": всегда 0xEA
@@ -233,8 +238,12 @@ void draw(float pitch, float roll, float heading)
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
     i2cBegin();
     if (!sensorBegin())
     {

@@ -7,14 +7,23 @@
  *   значение вообще ничего не означает.
  * ЧТО НУЖНО: плата с экраном и Li-ion аккумулятор на 3.7 В.
  *   ПРОВЕРЬТЕ ПОЛЯРНОСТЬ разъёма: у аккумуляторов она бывает разной!
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
+#include <EchoProgram.h>
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
 }
 
 void loop()

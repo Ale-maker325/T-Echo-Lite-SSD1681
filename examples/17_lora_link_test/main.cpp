@@ -24,9 +24,14 @@
  *     - когда пакеты закончились, показывает итог;
  *     - во время своей передачи экран не трогает.
  *   Все сообщения без задержки видны в мониторе порта.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
+#include <EchoProgram.h>
 #include <EchoRadio.h>
 
 // --- Лента сообщений: ">" отправлено, "<" принято -----------------------------
@@ -185,8 +190,12 @@ static void clearAll()
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
 
     int error = radioBegin();
     radioReady = (error == 0);

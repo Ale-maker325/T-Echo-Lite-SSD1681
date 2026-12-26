@@ -10,9 +10,14 @@
  *   LEFT -> P0.29 (5)           RIGHT -> P1.10 (6)  CENTER -> P1.11 (7)
  *   Контакт 1 гребёнки H3 - питание VDDH, его не подключайте!
  *   Если направления перепутаны, поменяйте JOYSTICK_PIN_... в board_config.h.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
+#include <EchoProgram.h>
 
 // Одна кнопка джойстика: ножка, имя и куда она сдвигает квадрат
 struct Direction
@@ -59,8 +64,12 @@ void drawField()
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
     for (const Direction &direction : DIRECTIONS)
     {
         pinMode(direction.pin, INPUT_PULLUP); // не нажато - HIGH, нажато - LOW

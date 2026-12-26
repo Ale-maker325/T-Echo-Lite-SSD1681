@@ -6,9 +6,14 @@
  *   Нажмите BOOT - появится координатная сетка. В каждой клетке написаны
  *   X и Y её левого верхнего угла. Ещё одно нажатие вернёт картинку.
  * ЧТО НУЖНО: только плата с экраном.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
+#include <EchoProgram.h>
 
 static bool showGrid = false; // false - картинка, true - сетка
 
@@ -76,8 +81,12 @@ void drawGrid()
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
 
     drawPicture();
     uint32_t start = millis();

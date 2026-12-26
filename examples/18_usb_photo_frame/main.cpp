@@ -29,12 +29,17 @@
  *   "Камера" - "Форматы" - "Наиболее совместимые".
  *
  * ЧТО НУЖНО: только плата и USB-кабель.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include "picture.h"
 
 #include <EchoBoard.h>
 #include <EchoDisk.h>
 #include <EchoDisplay.h>
+#include <EchoProgram.h>
 
 // Что мы помним о картинке. Имя узнаём, когда открываем файл.
 struct Picture
@@ -213,9 +218,13 @@ static void formatDisk()
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     diskState = diskBegin(); // до boardBegin(), см. EchoDisk.h
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
 
     Serial.printf("[18] flash chip: %s, ID 0x%06lX\n", diskChipName(), (unsigned long)diskChipId());
     if (diskState == DISK_NO_CHIP)

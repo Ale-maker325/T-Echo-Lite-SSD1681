@@ -11,10 +11,15 @@
  * ЧТО НУЖНО: модуль RM3100 В РЕЖИМЕ I2C (вывод I2CEN соединён с 3V3):
  *   VCC -> 3V3, GND -> GND, SDA -> P1.04, SCL -> P1.02
  *   Держите датчик подальше от динамиков, магнитов и проводов питания.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoCompass.h>
 #include <EchoDisplay.h>
+#include <EchoProgram.h>
 #include <Wire.h>
 
 // Регистры - это пронумерованные ячейки внутри датчика.
@@ -187,8 +192,12 @@ void draw(const Vector3 &field, float heading)
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
     Wire.setPins(PIN_I2C_SDA, PIN_I2C_SCL);
     Wire.begin();
     delay(100);

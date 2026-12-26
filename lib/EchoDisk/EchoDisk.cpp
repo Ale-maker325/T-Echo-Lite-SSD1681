@@ -294,6 +294,7 @@ bool diskChanged()
 bool diskLock()
 {
     xSemaphoreTake(diskMutex, portMAX_DELAY);
+    flash.syncBlocks(); // дописать в микросхему всё, что прислал компьютер
     if (mountNeeded)
     {
         // Прочитать описание диска заново: компьютер мог его изменить

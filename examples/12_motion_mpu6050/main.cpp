@@ -19,11 +19,16 @@
  *
  * У ICM20948 такие же адреса. Чтобы подключить оба датчика сразу,
  * у одного из них нужно изменить адрес.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <EchoBoard.h>
 #include <EchoCompass.h>
 #include <EchoDisplay.h>
 #include <EchoI2C.h>
+#include <EchoProgram.h>
 
 // Регистры MPU6050 (из даташита)
 static const uint8_t REGISTER_FILTER = 0x1A;   // сглаживание
@@ -136,8 +141,12 @@ void draw(float pitch, float roll)
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
     i2cBegin();
     if (!sensorBegin())
     {

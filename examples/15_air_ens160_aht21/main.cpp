@@ -25,11 +25,16 @@
  * AHT21 имеет тот же адрес 0x38, что и AHT20: вместе их не подключайте.
  * ENS160 нагревается и греет соседний AHT21, поэтому температура бывает
  * завышена на несколько градусов.
+ *
+ * ВЕРНУТЬСЯ В МЕНЮ ПРОГРАММ (пример 19): нажмите RST, а когда загорится LED1,
+ *   нажмите и держите BOOT 3 секунды. На диске ECHO-DISK должен лежать файл
+ *   19_program_menu.uf2 из папки uf2/.
  */
 #include <Adafruit_AHTX0.h>
 #include <EchoBoard.h>
 #include <EchoDisplay.h>
 #include <EchoI2C.h>
+#include <EchoProgram.h>
 #include <Wire.h>
 
 // Регистры ENS160 (из даташита). Числа из двух байтов: младший байт первым.
@@ -150,8 +155,12 @@ void showValues(bool full)
 
 void setup()
 {
+    // Человек просит вернуться в меню программ? Тогда дальше программа не пойдёт
+    const char *returnError = programReturnIfAsked();
+
     boardBegin();
     displayBegin();
+    displayReturnError(returnError); // если не получилось - показать почему
     i2cBegin();
     hasAht = ahtSensor.begin(&Wire, 0, AHT20_ADDRESS); // адрес у AHT20 и AHT21 одинаковый
     airSensorBegin();
